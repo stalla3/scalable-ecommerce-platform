@@ -1,0 +1,69 @@
+syntax = "proto3";
+
+package payment;
+
+option go_package = "github.com/ecommerce-platform/proto/payment;payment";
+
+// Payment service definition
+service PaymentService {
+  rpc ProcessPayment(ProcessPaymentRequest) returns (ProcessPaymentResponse);
+  rpc GetPaymentStatus(GetPaymentStatusRequest) returns (GetPaymentStatusResponse);
+  rpc RefundPayment(RefundPaymentRequest) returns (RefundPaymentResponse);
+}
+
+// Payment status enum
+enum PaymentStatus {
+  PAYMENT_STATUS_UNKNOWN = 0;
+  PAYMENT_STATUS_PENDING = 1;
+  PAYMENT_STATUS_SUCCESS = 2;
+  PAYMENT_STATUS_FAILED = 3;
+  PAYMENT_STATUS_REFUNDED = 4;
+}
+
+// Payment message
+message Payment {
+  string id = 1;
+  string order_id = 2;
+  double amount = 3;
+  string currency = 4;
+  PaymentStatus status = 5;
+  string payment_method = 6;
+  string transaction_id = 7;
+  string created_at = 8;
+  string updated_at = 9;
+}
+
+// ProcessPayment
+message ProcessPaymentRequest {
+  string order_id = 1;
+  double amount = 2;
+  string currency = 3;
+  string payment_method = 4;
+  string card_token = 5; // mock token
+  string idempotency_key = 6; // for idempotency
+}
+
+message ProcessPaymentResponse {
+  Payment payment = 1;
+}
+
+// GetPaymentStatus
+message GetPaymentStatusRequest {
+  string payment_id = 1;
+}
+
+message GetPaymentStatusResponse {
+  Payment payment = 1;
+}
+
+// RefundPayment
+message RefundPaymentRequest {
+  string payment_id = 1;
+  double amount = 2; // optional, full refund if 0
+  string idempotency_key = 3; // for idempotency
+}
+
+message RefundPaymentResponse {
+  Payment payment = 1;
+}
+

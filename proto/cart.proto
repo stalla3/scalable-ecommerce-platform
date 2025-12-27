@@ -1,0 +1,80 @@
+syntax = "proto3";
+
+package cart;
+
+option go_package = "github.com/ecommerce-platform/proto/cart;cart";
+
+// Cart service definition
+service CartService {
+  rpc AddItem(AddItemRequest) returns (AddItemResponse);
+  rpc RemoveItem(RemoveItemRequest) returns (RemoveItemResponse);
+  rpc GetCart(GetCartRequest) returns (GetCartResponse);
+  rpc UpdateItemQuantity(UpdateItemQuantityRequest) returns (UpdateItemQuantityResponse);
+  rpc ClearCart(ClearCartRequest) returns (ClearCartResponse);
+}
+
+// Cart item message
+message CartItem {
+  string product_id = 1;
+  string product_name = 2;
+  double price = 3;
+  int32 quantity = 4;
+}
+
+// Cart message
+message Cart {
+  string user_id = 1;
+  repeated CartItem items = 2;
+  double total = 3;
+}
+
+// AddItem
+message AddItemRequest {
+  string user_id = 1;
+  string product_id = 2;
+  int32 quantity = 3;
+}
+
+message AddItemResponse {
+  Cart cart = 1;
+}
+
+// RemoveItem
+message RemoveItemRequest {
+  string user_id = 1;
+  string product_id = 2;
+}
+
+message RemoveItemResponse {
+  Cart cart = 1;
+}
+
+// GetCart
+message GetCartRequest {
+  string user_id = 1;
+}
+
+message GetCartResponse {
+  Cart cart = 1;
+}
+
+// UpdateItemQuantity
+message UpdateItemQuantityRequest {
+  string user_id = 1;
+  string product_id = 2;
+  int32 quantity = 3;
+}
+
+message UpdateItemQuantityResponse {
+  Cart cart = 1;
+}
+
+// ClearCart
+message ClearCartRequest {
+  string user_id = 1;
+}
+
+message ClearCartResponse {
+  bool success = 1;
+}
+

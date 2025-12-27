@@ -1,0 +1,9 @@
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: product-service-config
+  namespace: ecommerce
+data:
+  db-host: "postgres-product-service.ecommerce.svc.cluster.local"
+  redis-host: "redis.ecommerce.svc.cluster.local"
+

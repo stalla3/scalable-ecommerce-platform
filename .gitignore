@@ -1,0 +1,22 @@
+# Binaries
+bin/
+*.exe
+
+# Environment files
+.env
+.env.*
+
+# Terraform
+.terraform/
+terraform.tfstate
+terraform.tfstate.backup
+
+# Go
+vendor/
+
+# Node
+node_modules/
+
+# OS
+.DS_Store
+

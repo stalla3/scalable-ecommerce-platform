@@ -1,0 +1,11 @@
+.git
+.gitignore
+README.md
+.env
+*.md
+vendor/
+.idea/
+.vscode/
+*.log
+bin/
+

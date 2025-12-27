@@ -1,0 +1,86 @@
+syntax = "proto3";
+
+package product;
+
+option go_package = "github.com/ecommerce-platform/proto/product;product";
+
+// Product service definition
+service ProductService {
+  rpc CreateProduct(CreateProductRequest) returns (CreateProductResponse);
+  rpc GetProduct(GetProductRequest) returns (GetProductResponse);
+  rpc ListProducts(ListProductsRequest) returns (ListProductsResponse);
+  rpc UpdateProduct(UpdateProductRequest) returns (UpdateProductResponse);
+  rpc DeleteProduct(DeleteProductRequest) returns (DeleteProductResponse);
+}
+
+// Product message
+message Product {
+  string id = 1;
+  string name = 2;
+  string description = 3;
+  double price = 4;
+  int32 stock = 5;
+  string category = 6;
+  string created_at = 7;
+  string updated_at = 8;
+}
+
+// CreateProduct
+message CreateProductRequest {
+  string name = 1;
+  string description = 2;
+  double price = 3;
+  int32 stock = 4;
+  string category = 5;
+}
+
+message CreateProductResponse {
+  Product product = 1;
+}
+
+// GetProduct
+message GetProductRequest {
+  string id = 1;
+}
+
+message GetProductResponse {
+  Product product = 1;
+}
+
+// ListProducts
+message ListProductsRequest {
+  int32 page = 1;
+  int32 page_size = 2;
+  string category = 3; // optional filter
+}
+
+message ListProductsResponse {
+  repeated Product products = 1;
+  int32 total = 2;
+  int32 page = 3;
+  int32 page_size = 4;
+}
+
+// UpdateProduct
+message UpdateProductRequest {
+  string id = 1;
+  string name = 2; // optional
+  string description = 3; // optional
+  double price = 4; // optional
+  int32 stock = 5; // optional
+  string category = 6; // optional
+}
+
+message UpdateProductResponse {
+  Product product = 1;
+}
+
+// DeleteProduct
+message DeleteProductRequest {
+  string id = 1;
+}
+
+message DeleteProductResponse {
+  bool success = 1;
+}
+
